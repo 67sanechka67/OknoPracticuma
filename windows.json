@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-09",
+  "group": 18,
+  "duration": 75,
+  "between": [
+    "09:00",
+    "17:00"
+  ],
+  "equipment": [
+    "доска",
+    "проектор"
+  ],
+  "rooms_total": 5,
+  "rooms_eligible": 3,
+  "windows": [
+    {
+      "room": "Спектр",
+      "seats": 20,
+      "start": "09:30",
+      "end": "10:45",
+      "minutes": 75,
+      "latest_start": "09:30"
+    },
+    {
+      "room": "Атлас",
+      "seats": 24,
+      "start": "09:30",
+      "end": "11:00",
+      "minutes": 90,
+      "latest_start": "09:45"
+    },
+    {
+      "room": "Орбита",
+      "seats": 32,
+      "start": "11:00",
+      "end": "12:45",
+      "minutes": 105,
+      "latest_start": "11:30"
+    },
+    {
+      "room": "Спектр",
+      "seats": 20,
+      "start": "12:30",
+      "end": "14:00",
+      "minutes": 90,
+      "latest_start": "12:45"
+    },
+    {
+      "room": "Атлас",
+      "seats": 24,
+      "start": "14:30",
+      "end": "17:00",
+      "minutes": 150,
+      "latest_start": "15:45"
+    },
+    {
+      "room": "Орбита",
+      "seats": 32,
+      "start": "14:30",
+      "end": "16:00",
+      "minutes": 90,
+      "latest_start": "14:45"
+    }
+  ],
+  "recommendation": {
+    "room": "Спектр",
+    "start": "09:30",
+    "end": "10:45"
+  },
+  "input_sha256": "a849ed6904ef1e2a0600cd97124917ac7d7a257be2760e9a192fc6f4345a8488"
+}
