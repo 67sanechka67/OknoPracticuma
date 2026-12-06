@@ -1,0 +1,32 @@
+name: Quality CI
+
+on:
+  push:
+    branches-ignore: [reports]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  behavior:
+    name: Правила подбора и сквозной запуск CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Проверить реальные отчёты, отказ на ошибочных данных и граничные случаи
+        run: python -m unittest discover -s tests -v
+
+  oracle:
+    name: Полнота окон по независимому поминутному календарю
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Сравнить каждое найденное окно и обнаружить пропуски
+        run: python -m tools.check_intervals
