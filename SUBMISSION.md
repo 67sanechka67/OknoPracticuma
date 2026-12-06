@@ -2,6 +2,8 @@
 
 Откройте **[таблицу и ссылки на два конкретных запуска](https://github.com/67sanechka67/OknoPracticuma/blob/reports/SUBMISSION.md)**. Этот файл в ветке `reports` создаёт Project CI. Он содержит SHA проверенного кода, ссылку на входные данные, журнал Quality CI, журнал Project CI, артефакт и полный список найденных окон.
 
+Для первой публикации кода `6372654` доступны [успешный Quality CI](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659459717), [успешный Project CI](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659478281) и [отчёт именно этих запусков](https://github.com/67sanechka67/OknoPracticuma/blob/23b1299609cb8fa6373b61807284da4ec0d6c41d/SUBMISSION.md).
+
 | Что проверить | Где открыть |
 | --- | --- |
 | Правила подбора и сквозные тесты, независимый поминутный календарь | [Запуски Quality CI](https://github.com/67sanechka67/OknoPracticuma/actions/workflows/quality.yml) · [конфигурация](.github/workflows/quality.yml) |
