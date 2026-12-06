@@ -1,12 +1,12 @@
 # Проверка проекта «Окно практикума»
 
-Данные за 2026-12-09. Источником для обоих процессов служит [коммит 6372654b39c0](https://github.com/67sanechka67/OknoPracticuma/commit/6372654b39c0761f910464ac7471bbe577f389ad).
+Данные за 2026-12-09. Источником для обоих процессов служит [коммит a4cc9201bda1](https://github.com/67sanechka67/OknoPracticuma/commit/a4cc9201bda14e4ed40301eac0b9371b4b38dca3).
 
-- [Quality CI · журнал проверок](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659459717/attempts/1)
-- [Project CI · журнал сборки и публикации](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659478281/attempts/1)
-- [Скачать артефакт этого запуска](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659478281/artifacts/15991318189)
+- [Quality CI · журнал проверок](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659543093/attempts/1)
+- [Project CI · журнал сборки и публикации](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659562928/attempts/1)
+- [Скачать артефакт этого запуска](https://github.com/67sanechka67/OknoPracticuma/actions/runs/47659562928/artifacts/15991618200)
 - [Открыть JSON](windows.json) · [Файл HTML для скачивания](report.html)
-- [Исходное расписание](https://github.com/67sanechka67/OknoPracticuma/blob/6372654b39c0761f910464ac7471bbe577f389ad/data/workshop.json)
+- [Исходное расписание](https://github.com/67sanechka67/OknoPracticuma/blob/a4cc9201bda14e4ed40301eac0b9371b4b38dca3/data/workshop.json)
 
 Группа — 18 человек. Длительность — 75 мин. Подходящих по оснащению и вместимости аудиторий — 3 из 5. Свободных окон — 6.
 
