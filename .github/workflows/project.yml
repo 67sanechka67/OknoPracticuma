@@ -1,0 +1,56 @@
+name: Project CI
+
+on:
+  workflow_run:
+    workflows: ["Quality CI"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  report:
+    name: Рассчитать окна и опубликовать результат
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-room-window
+      cancel-in-progress: false
+    env:
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+      SOURCE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      QUALITY_URL: ${{ github.event.workflow_run.html_url }}/attempts/${{ github.event.workflow_run.run_attempt }}
+      PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Вычислить окна по расписанию проверенного коммита
+        run: python -m room_window data/workshop.json --out build
+      - name: Сохранить HTML и JSON как артефакт этого запуска
+        id: artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: room-window-${{ github.event.workflow_run.head_sha }}
+          path: |
+            build/report.html
+            build/windows.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Добавить ссылки на конкретные запуски и показать таблицу
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        run: |
+          python -m tools.record_run
+          echo "[Артефакт с HTML и JSON](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
+      - name: Опубликовать таблицу и постоянную копию отчёта в ветке reports
+        run: bash tools/publish_report.sh
